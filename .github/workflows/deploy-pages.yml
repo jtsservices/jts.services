@@ -1,0 +1,30 @@
+name: Deploy website to Cloudflare Pages
+
+on:
+  push:
+    branches: [cloudflare-site]
+    paths: ['site/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jts-services-draft-pages
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/cloudflare-site'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the website
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      # The Direct Upload project uses main for its production deployments.
+      - name: Deploy the static site
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=jts-services-draft --branch=main
