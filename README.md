@@ -10,7 +10,9 @@ The site is plain HTML, CSS and JavaScript. Work on the default branch, `cloudfl
 
 ## Deploy the website
 
-The [Cloudflare Pages preview](https://jts-services-draft.pages.dev/) uses the `jts-services-draft` Direct Upload project. A GitHub commit alone does not deploy it. Upload the contents of `site/` with `index.html` at the upload root. Leave the Worker and repository files outside the upload. Deploy Worker changes separately using the [Worker README](quote-worker/README.md).
+The [Cloudflare Pages preview](https://jts-services-draft.pages.dev/) uses the `jts-services-draft` Direct Upload project. The [deployment workflow](.github/workflows/deploy-pages.yml) publishes `site/` when a push to `cloudflare-site` changes files there. GitHub Actions needs the repository secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. The token needs Cloudflare Pages Edit permission for the account that owns this project. After setting the secrets, run **Deploy website to Cloudflare Pages** manually from the Actions tab on `cloudflare-site` to verify setup.
+
+The GitHub source branch is `cloudflare-site`. The workflow passes `main` to Wrangler because the existing Pages project uses `main` for its production URL. If you need to upload manually, upload the contents of `site/` with `index.html` at the upload root. Deploy Worker changes separately using the [Worker README](quote-worker/README.md).
 
 After deploying, open the preview on a phone and desktop. Check that the hero and carousel load, the carousel controls work, and the form shows success or a useful error without leaving the page. The owner previously confirmed the form reached the correct inbox with the expected fields.
 
